@@ -43,3 +43,21 @@ jobs:
         run: |
           bentoml containerize churn_service:latest
           docker image ls churn_service
+
+
+      - name: Verify prediction in Docker
+        run: |
+          IMAGE_ID="$(docker image ls --quiet churn_service)"
+          docker run --detach --name churn-ci \
+            -p 127.0.0.1:3001:3000 "$IMAGE_ID"
+
+          curl --fail --silent --show-error \
+            --retry 10 --retry-connrefused --retry-delay 2 \
+            http://127.0.0.1:3001/ --output /dev/null
+
+          curl --fail-with-body --silent --show-error \
+            --header "Content-Type: application/json" \
+            --data @examples/churn_request.json \
+            http://127.0.0.1:3001/predict > prediction.json
+
+          python -c "import json; result = json.load(open('prediction.json')); print(result); assert result['churn_prediction'] == 1"

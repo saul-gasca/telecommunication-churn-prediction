@@ -1,0 +1,27 @@
+{
+  "features": {
+    "gender": 1,
+    "seniorcitizen": 0,
+    "partner": 0,
+    "dependents": 0,
+    "tenure": 1,
+    "phoneservice": 1,
+    "paperlessbilling": 1,
+    "monthlycharges": 69.55,
+    "totalcharges": 69.55,
+    "multiplelines_Yes": 0,
+    "internetservice_Fiber optic": 1,
+    "onlinesecurity_Yes": 0,
+    "onlinebackup_Yes": 0,
+    "deviceprotection_Yes": 0,
+    "techsupport_Yes": 0,
+    "streamingtv_Yes": 0,
+    "streamingmovies_Yes": 0,
+    "contract_One year": 0,
+    "contract_Two year": 0,
+    "paymentmethod_Credit card (automatic)": 0,
+    "paymentmethod_Electronic check": 1,
+    "paymentmethod_Mailed check": 0,
+    "no_internet_service": 0
+  }
+}
