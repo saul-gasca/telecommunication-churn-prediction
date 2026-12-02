@@ -38,3 +38,8 @@ jobs:
           ls -lh "$MODEL_PATH"
           bentoml models import "$MODEL_PATH"
           bentoml build
+          
+      - name: Build Docker image
+        run: |
+          bentoml containerize churn_service:latest
+          docker image ls churn_service
