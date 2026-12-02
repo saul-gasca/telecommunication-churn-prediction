@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+
+# BentoML exports and local artifacts
+*.bento
+*.bentomodel
+/artifacts/
+
+# Local datasets and prediction outputs
+/data/raw/
+/data/processed/
+/outputs/
+
+# Airflow local runtime
+/logs/
+airflow.db
+airflow.db-*
+airflow.cfg
+webserver_config.py
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

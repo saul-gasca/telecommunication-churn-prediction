@@ -1,0 +1,13 @@
+service: "src.service:ChurnService"
+name: "churn_service"
+
+include:
+  - "src/service.py"
+
+models:
+  - "churn_random_forest:n45uilpkekcrmacq"
+
+python:
+  packages:
+    - "pandas"
+    - "scikit-learn==1.9.1"
