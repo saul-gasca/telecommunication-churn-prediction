@@ -46,16 +46,33 @@ jobs:
 
 
       - name: Verify prediction in Docker
+        shell: bash
         run: |
           IMAGE_ID="$(docker image ls --quiet churn_service)"
           docker run --detach --name churn-ci \
             -p 127.0.0.1:3001:3000 "$IMAGE_ID"
 
-          curl --fail --silent --show-error \
-            --retry 10 --retry-connrefused --retry-delay 2 \
-            http://127.0.0.1:3001/ --output /dev/null
+          trap 'docker logs churn-ci' ERR
 
-          curl --fail-with-body --silent --show-error \
+          echo "Waiting for BentoML to start"
+          ready=false
+          for attempt in {1..20}; do
+            if curl --fail --silent --max-time 3 \
+              http://127.0.0.1:3001/ --output /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+
+          if [[ "$ready" != "true" ]]; then
+            echo "BentoML did not become ready"
+            docker logs churn-ci
+            exit 1
+          fi
+
+          echo "Sending request to /predict"
+          curl --fail-with-body --silent --show-error --max-time 30 \
             --header "Content-Type: application/json" \
             --data @examples/churn_request.json \
             http://127.0.0.1:3001/predict > prediction.json
