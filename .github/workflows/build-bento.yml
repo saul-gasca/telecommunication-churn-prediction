@@ -34,5 +34,7 @@ jobs:
 
       - name: Import model and build Bento
         run: |
-          bentoml models import churn_random_forest-n45uilpkekcrmacq.bentomodel
+          MODEL_PATH="$GITHUB_WORKSPACE/churn_random_forest-n45uilpkekcrmacq.bentomodel"
+          ls -lh "$MODEL_PATH"
+          bentoml models import "$MODEL_PATH"
           bentoml build
