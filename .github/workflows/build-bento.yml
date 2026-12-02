@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   build:
@@ -78,3 +79,19 @@ jobs:
             http://127.0.0.1:3001/predict > prediction.json
 
           python -c "import json; result = json.load(open('prediction.json')); print(result); assert result['churn_prediction'] == 1"
+
+
+      - name: Publish tested image to GHCR
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          IMAGE_ID="$(docker inspect --format '{{.Image}}' churn-ci)"
+
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+
+          docker tag "$IMAGE_ID" "$IMAGE"
+          docker push "$IMAGE"
