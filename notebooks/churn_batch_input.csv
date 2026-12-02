@@ -1,0 +1,3 @@
+customer_id,gender,seniorcitizen,partner,dependents,tenure,phoneservice,paperlessbilling,monthlycharges,totalcharges,multiplelines_Yes,internetservice_Fiber optic,onlinesecurity_Yes,onlinebackup_Yes,deviceprotection_Yes,techsupport_Yes,streamingtv_Yes,streamingmovies_Yes,contract_One year,contract_Two year,paymentmethod_Credit card (automatic),paymentmethod_Electronic check,paymentmethod_Mailed check,no_internet_service
+demo-001,1,0,1,1,72,1,1,114.05,8468.2,1,1,1,1,1,1,1,1,0,1,1,0,0,0
+demo-002,0,1,0,0,8,1,1,100.15,908.55,1,1,0,0,0,1,1,1,0,0,1,0,0,0

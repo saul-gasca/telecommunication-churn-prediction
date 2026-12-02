@@ -22,3 +22,27 @@ class ChurnService:
             "churn_probability": probability,
             "churn_prediction": int(probability >= self.threshold),
         }
+
+
+    @bentoml.api
+    def predict_batch(self, customers: list[dict[str, float]]) -> list[dict]:
+        if not customers:
+            raise InvalidArgument("Provide at least one customer.")
+
+        expected_features = self.model.feature_names_in_
+        expected_names = set(expected_features)
+
+        for position, customer in enumerate(customers, start=1):
+            if set(customer) != expected_names:
+                raise InvalidArgument(f"Customer {position} has invalid feature names.")
+
+        batch = pd.DataFrame(customers, columns=expected_features)
+        probabilities = self.model.predict_proba(batch)[:, 1]
+
+        return [
+            {
+                "churn_probability": float(probability),
+                "churn_prediction": int(probability >= self.threshold),
+            }
+            for probability in probabilities
+        ]
